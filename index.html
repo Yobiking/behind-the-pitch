@@ -47,7 +47,7 @@
 <script>
 // Builds TikTok's official authorize URL (Login Kit). state = anti-CSRF value; PKCE (S256) verifier stays in this browser's session only.
 // redirect_uri is the registered GitHub Pages callback (must match the Login Kit setting exactly).
-var REDIRECT_URI = "https://yobiking.github.io/behind-the-pitch/callback";
+var REDIRECT_URI = "https://yobiking.github.io/behind-the-pitch/callback/";
 function rnd(n){var c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~",a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return c[b%c.length]}).join("")}
 document.getElementById("login").onclick=async function(){
   var state=rnd(32),verifier=rnd(64);
