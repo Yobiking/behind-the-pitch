@@ -2,56 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Posting screen — Behind The Pitch Publisher</title>
-<link rel="icon" href="/behind-the-pitch/assets/logo-256.png">
-<link rel="stylesheet" href="/behind-the-pitch/assets/style.css">
-
+<title>Behind The Pitch</title>
+<link rel="canonical" href="https://yobiking.github.io/behind-the-pitch/publish/">
+<meta http-equiv="refresh" content="0;url=https://yobiking.github.io/behind-the-pitch/publish/">
+<script>location.replace("/behind-the-pitch/publish/");</script>
 </head>
 <body>
-<header>
-  <img src="/behind-the-pitch/assets/logo-256.png" alt="Behind The Pitch logo">
-  <span class="brand">Behind The Pitch — Publisher</span>
-  <nav>
-    <a href="/behind-the-pitch/">Home</a>
-    <a href="/behind-the-pitch/post/">Posting screen</a>
-    <a href="/behind-the-pitch/terms/">Terms</a>
-    <a href="/behind-the-pitch/privacy/">Privacy</a>
-  </nav>
-</header>
-<main>
-<h1>Post a reel to TikTok</h1>
-<div class="note" id="mode">Preview mode: not connected. After sign-in, the creator's name, avatar and allowed privacy options come from TikTok's <code>creator_info</code> endpoint. Nothing on this page is sent to TikTok in preview mode.</div>
-<div class="card"><div class="creator"><img src="/behind-the-pitch/assets/logo-256.png" alt="Creator avatar"><div><div class="muted" style="font-size:13px">Posting to TikTok as</div><strong id="nick">Behind The Pitch</strong> <span class="badge">preview</span></div></div></div>
-<div class="row">
-<div class="col"><label>Video</label><video src="/behind-the-pitch/assets/reel-preview.mp4" poster="/behind-the-pitch/assets/reel-thumb.jpg" controls muted playsinline></video><p class="muted" style="font-size:13px">Behind The Pitch — "Nestlé baby formula" reel (5 Dec 2026)</p></div>
-<div class="col">
-<label for="cap">Caption</label><textarea id="cap" rows="4" maxlength="2200">How a baby-formula marketing campaign became one of the biggest scandals in advertising history. #marketing #psychology #behindthepitch</textarea>
-<label for="priv">Who can see this post</label><select id="priv"><option value="" selected disabled>Select privacy…</option><option value="PUBLIC_TO_EVERYONE">Everyone</option><option value="MUTUAL_FOLLOW_FRIENDS">Friends</option><option value="FOLLOWER_OF_CREATOR">Followers</option><option value="SELF_ONLY">Only me</option></select>
-<div class="toggle"><span>Allow comments</span><input type="checkbox" id="c"></div>
-<div class="toggle"><span>Allow Duet</span><input type="checkbox" id="d"></div>
-<div class="toggle"><span>Allow Stitch</span><input type="checkbox" id="s"></div>
-<div class="toggle"><span>Disclose commercial content</span><input type="checkbox" id="cc"></div>
-<div id="ccopts" style="display:none;padding-left:12px"><div class="toggle"><span>Your brand</span><input type="checkbox" id="yb"></div><div class="toggle"><span>Branded content</span><input type="checkbox" id="bc"></div></div>
-<p style="font-size:14px" id="consent">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.</p>
-<button class="btn" id="post" disabled>Post</button> <span class="muted" style="font-size:13px" id="hint">Choose who can see this post first.</span>
-</div></div>
-<div id="req" style="display:none"><h2>Request that would be sent (preview only — not sent)</h2><pre id="json"></pre></div>
-</main>
-<footer>
-  <span>© 2026 Behind The Pitch</span>
-  <a href="/behind-the-pitch/terms/">Terms of Service</a>
-  <a href="/behind-the-pitch/privacy/">Privacy Policy</a>
-  <a href="mailto:sami.ayoub.in@gmail.com">sami.ayoub.in@gmail.com</a>
-</footer>
-<script>
-var $=function(i){return document.getElementById(i)};
-$("priv").onchange=function(){$("post").disabled=!this.value;$("hint").textContent=this.value?"":"Choose who can see this post first."};
-$("cc").onchange=function(){$("ccopts").style.display=this.checked?"block":"none";if(!this.checked){$("yb").checked=false;$("bc").checked=false;}upd()};
-function upd(){$("consent").innerHTML=$("bc").checked?"By posting, you agree to TikTok\u2019s <a href=\"https://www.tiktok.com/legal/page/global/bc-policy/en\" target=_blank rel=noopener>Branded Content Policy</a> and <a href=\"https://www.tiktok.com/legal/page/global/music-usage-confirmation/en\" target=_blank rel=noopener>Music Usage Confirmation</a>.":"By posting, you agree to TikTok\u2019s <a href=\"https://www.tiktok.com/legal/page/global/music-usage-confirmation/en\" target=_blank rel=noopener>Music Usage Confirmation</a>.";if($("bc").checked&&$("priv").value==="SELF_ONLY"){$("priv").value="";$("post").disabled=true;}}
-$("yb").onchange=upd;$("bc").onchange=upd;
-$("post").onclick=function(){var body={post_info:{title:$("cap").value,privacy_level:$("priv").value,disable_comment:!$("c").checked,disable_duet:!$("d").checked,disable_stitch:!$("s").checked,brand_content_toggle:$("bc").checked,brand_organic_toggle:$("yb").checked},source_info:{source:"FILE_UPLOAD",video_size:"<bytes>",chunk_size:"<bytes>",total_chunk_count:"<n>"}};
-$("json").textContent="POST https://open.tiktokapis.com/v2/post/publish/video/init/\nAuthorization: Bearer <access token after sign-in>\n\n"+JSON.stringify(body,null,2);$("req").style.display="block";$("req").scrollIntoView({behavior:"smooth"});};
-</script>
+<p><a href="/behind-the-pitch/publish/">Continue to creator tools</a></p>
 </body>
 </html>

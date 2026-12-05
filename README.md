@@ -1,10 +1,11 @@
-# Behind The Pitch Publisher
+# Behind The Pitch
 
-Public pages for the Behind The Pitch internal tool that posts the brand's own reels to its own TikTok account.
+Public website for the Behind The Pitch project.
 
 - Site: https://yobiking.github.io/behind-the-pitch/
-- Terms of Service: https://yobiking.github.io/behind-the-pitch/terms/
-- Privacy Policy: https://yobiking.github.io/behind-the-pitch/privacy/
-- TikTok Login Kit redirect URI: https://yobiking.github.io/behind-the-pitch/callback/
+- Terms: https://yobiking.github.io/behind-the-pitch/terms/
+- Privacy: https://yobiking.github.io/behind-the-pitch/privacy/
+- TikTok sign-in return address: https://yobiking.github.io/behind-the-pitch/callback/
+- Creator tools: https://yobiking.github.io/behind-the-pitch/publish/
 
-This is not a public posting service. Contact: sami.ayoub.in@gmail.com
+Contact: sami.ayoub.in@gmail.com

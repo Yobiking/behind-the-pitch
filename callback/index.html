@@ -3,40 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sign-in result — Behind The Pitch Publisher</title>
+<title>Sign-in result — Behind The Pitch</title>
 <link rel="icon" href="/behind-the-pitch/assets/logo-256.png">
 <link rel="stylesheet" href="/behind-the-pitch/assets/style.css">
-
 </head>
 <body>
 <header>
-  <img src="/behind-the-pitch/assets/logo-256.png" alt="Behind The Pitch logo">
-  <span class="brand">Behind The Pitch — Publisher</span>
+  <a href="/behind-the-pitch/"><img src="/behind-the-pitch/assets/logo-256.png" alt="Behind The Pitch logo"></a>
+  <a class="brand" href="/behind-the-pitch/">Behind The Pitch</a>
   <nav>
     <a href="/behind-the-pitch/">Home</a>
-    <a href="/behind-the-pitch/post/">Posting screen</a>
     <a href="/behind-the-pitch/terms/">Terms</a>
     <a href="/behind-the-pitch/privacy/">Privacy</a>
   </nav>
 </header>
 <main>
-<h1>TikTok sign-in result</h1>
+<h1>Signed in with TikTok</h1>
 <div class="card" id="out"><p class="muted">Reading the response from TikTok…</p></div>
-<p><a class="btn secondary" href="/behind-the-pitch/">Back to home</a> <a class="btn secondary" href="/behind-the-pitch/post/">Posting screen</a></p>
+<p><a class="btn secondary" href="/behind-the-pitch/">Back to home</a> <a class="btn secondary" href="/behind-the-pitch/publish/">Creator tools</a></p>
+
 </main>
 <footer>
   <span>© 2026 Behind The Pitch</span>
-  <a href="/behind-the-pitch/terms/">Terms of Service</a>
-  <a href="/behind-the-pitch/privacy/">Privacy Policy</a>
+  <a href="/behind-the-pitch/terms/">Terms</a>
+  <a href="/behind-the-pitch/privacy/">Privacy</a>
   <a href="mailto:sami.ayoub.in@gmail.com">sami.ayoub.in@gmail.com</a>
+  <a class="quiet" href="/behind-the-pitch/publish/">Creator tools</a>
 </footer>
 <script>
 var q=new URLSearchParams(location.search),o=document.getElementById("out"),exp=sessionStorage.getItem("tt_state");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 if(q.get("error")){o.innerHTML="<h2 style=margin-top:0>TikTok returned an error</h2><p><code>"+esc(q.get("error"))+"</code></p><p>"+esc(q.get("error_description")||"")+"</p>";}
 else if(q.get("code")){var ok=exp&&q.get("state")===exp;var c=q.get("code");
-o.innerHTML="<h2 style=margin-top:0>Authorization received</h2><p>State check: <strong>"+(ok?"passed":"FAILED — do not use this code")+"</strong></p><p>Authorization code: <code>"+esc(c.slice(0,6))+"…</code> (hidden)</p><p>Granted scopes: <code>"+esc(q.get("scopes")||"")+"</code></p><p class=note>The code is exchanged for an access token privately by the account owner (the exchange needs the app secret, which is never put on this website).</p>";}
-else{o.innerHTML="<p>This is the OAuth redirect page. TikTok sends you here after you approve or cancel the sign-in. No sign-in response found in this URL.</p>";}
+o.innerHTML="<h2 style=margin-top:0>Access approved</h2><p>Security check: <strong>"+(ok?"passed":"FAILED — do not continue")+"</strong></p><p>A one-time approval code was received and is kept hidden here.</p><p>Permissions granted: <code>"+esc(q.get("scopes")||"")+"</code></p><p class=note>The approval code is exchanged for access privately by the account owner. The app secret is never placed on this website.</p>";}
+else{o.innerHTML="<p>This is the return page after you approve or cancel TikTok access. No sign-in response was found in this address.</p>";}
 </script>
+
 </body>
 </html>

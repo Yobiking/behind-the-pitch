@@ -3,68 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Behind The Pitch — TikTok Publisher</title>
+<title>Behind The Pitch</title>
 <link rel="icon" href="/behind-the-pitch/assets/logo-256.png">
 <link rel="stylesheet" href="/behind-the-pitch/assets/style.css">
-
 </head>
 <body>
 <header>
-  <img src="/behind-the-pitch/assets/logo-256.png" alt="Behind The Pitch logo">
-  <span class="brand">Behind The Pitch — Publisher</span>
+  <a href="/behind-the-pitch/"><img src="/behind-the-pitch/assets/logo-256.png" alt="Behind The Pitch logo"></a>
+  <a class="brand" href="/behind-the-pitch/">Behind The Pitch</a>
   <nav>
     <a href="/behind-the-pitch/">Home</a>
-    <a href="/behind-the-pitch/post/">Posting screen</a>
     <a href="/behind-the-pitch/terms/">Terms</a>
     <a href="/behind-the-pitch/privacy/">Privacy</a>
   </nav>
 </header>
 <main>
-<span class="badge">Internal tool · single user</span>
-<h1>Publish Behind The Pitch reels to our own TikTok account</h1>
-<p>Behind The Pitch makes short 3D-style videos about marketing scandals and the psychology of overconsumption (Instagram: <a href="https://www.instagram.com/behind_the.pitch/">@behind_the.pitch</a>). This website is the small internal tool we use to post those finished reels to <strong>our own</strong> TikTok account through TikTok's official Content Posting API.</p>
-<div class="card">
-<h2 style="margin-top:0">How it works</h2>
-<ol>
-<li>The account owner signs in with TikTok (Login Kit) and approves the requested permissions.</li>
-<li>The tool shows the connected creator's name and avatar, then the posting screen for the day's reel.</li>
-<li>The owner reviews the caption, chooses who can see the post, sets comments / Duet / Stitch, and confirms.</li>
-<li>Only then is the video sent to TikTok (about one reel per day).</li>
-</ol>
-<p class="muted">It is not a public service: it only posts Behind The Pitch's own videos to Behind The Pitch's own account. No other users, no ads, no data sold or shared.</p>
-<p><button id="login" class="btn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#111" d="M33.5 6c.6 4.6 3.2 7.6 7.5 8v6.3c-2.7.2-5.2-.6-7.5-2.1v11.6c0 9.6-10.4 15.6-18.4 10.4C8.9 36.2 10.4 23 21 22.3v6.6c-.9.2-1.9.4-2.7.8-2.4.9-3.8 2.7-3.4 5.2.8 4.9 9.7 6.3 9-3.2V6h9.6z"/></svg>Log in with TikTok</button>
-<a class="btn secondary" href="/behind-the-pitch/post/">Open posting screen</a></p>
-<p class="muted" style="font-size:14px">Permissions requested: <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>. You can revoke access at any time in TikTok: Settings and privacy → Security → Manage app permissions.</p>
+<div class="hero">
+  <img src="/behind-the-pitch/assets/logo-512.png" alt="Behind The Pitch logo">
+  <h1>Behind The Pitch</h1>
+  <p class="lead">We break down the pitches, the mind games, and the manipulation behind marketing. Short videos that show you exactly how they get you to say yes.</p>
 </div>
-<div class="note">Until TikTok reviews and approves this app, any post made through it is private (visible only to the account owner).</div>
+
+<h2>The idea</h2>
+<p>We make short 3D-style videos about famous marketing scandals and the psychology of overconsumption. The point is simple: once you can see the trick, it is harder to fall for it.</p>
+<ul class="ideas">
+  <li><strong>Torches of Freedom</strong> How a cigarette campaign sold smoking to women as a symbol of liberation.</li>
+  <li><strong>OxyContin</strong> How a painkiller was pitched to doctors as safer than it was, and what that pitch set in motion.</li>
+  <li><strong>Nestlé baby formula</strong> How infant-formula marketing became one of the most infamous campaigns in advertising history.</li>
+</ul>
+
+<h2>Watch</h2>
+<p class="muted">New videos on Instagram and TikTok.</p>
+<p class="follow">
+  <a class="btn" href="https://www.instagram.com/behind_the.pitch/">Instagram</a>
+  <a class="btn secondary" href="https://www.tiktok.com/@behind_thepitch">TikTok</a>
+</p>
+
 </main>
 <footer>
   <span>© 2026 Behind The Pitch</span>
-  <a href="/behind-the-pitch/terms/">Terms of Service</a>
-  <a href="/behind-the-pitch/privacy/">Privacy Policy</a>
+  <a href="/behind-the-pitch/terms/">Terms</a>
+  <a href="/behind-the-pitch/privacy/">Privacy</a>
   <a href="mailto:sami.ayoub.in@gmail.com">sami.ayoub.in@gmail.com</a>
+  <a class="quiet" href="/behind-the-pitch/publish/">Creator tools</a>
 </footer>
-<script>
-// Builds TikTok's official authorize URL (Login Kit). state = anti-CSRF value; PKCE (S256) verifier stays in this browser's session only.
-// redirect_uri is the registered GitHub Pages callback (must match the Login Kit setting exactly).
-var REDIRECT_URI = "https://yobiking.github.io/behind-the-pitch/callback/";
-function rnd(n){var c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~",a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return c[b%c.length]}).join("")}
-document.getElementById("login").onclick=async function(){
-  var state=rnd(32),verifier=rnd(64);
-  var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));
-  var challenge=Array.from(new Uint8Array(h),function(b){return b.toString(16).padStart(2,"0")}).join("");
-  sessionStorage.setItem("tt_state",state);sessionStorage.setItem("tt_verifier",verifier);
-  var p=new URLSearchParams({
-    client_key:"awhbsczo6lowcnpx",
-    scope:"user.info.basic,video.upload,video.publish",
-    response_type:"code",
-    redirect_uri:REDIRECT_URI,
-    state:state,
-    code_challenge:challenge,
-    code_challenge_method:"S256"
-  });
-  location.href="https://www.tiktok.com/v2/auth/authorize/?"+p.toString();
-};
-</script>
+
 </body>
 </html>
